@@ -38,6 +38,8 @@ Fork the repo first if you want that last step.
 3. **Build.** Change `steps/` and `src/` until it passes. Leave the spec alone.
 4. **Refactor.** Rewrite the inside of `feeAtExit`. No example needs to change.
 
+Once you've tried it yourself, compare yours with [a finished version](https://github.com/kylehoehns/executable-specs-example/pull/2).
+
 ## Try to fool it
 
 **Break a rule.** In `src/garage.ts`, change `FREE_MINUTES` from `30` to `31` and

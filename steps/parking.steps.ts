@@ -9,6 +9,10 @@ Given("a driver has parked for {int} hours and {int} minutes", function (this: E
   this.stay = { minutes: hours * 60 + minutes };
 });
 
+Given("they have lost their ticket", function (this: Example) {
+  this.stay.lostTicket = true;
+});
+
 When("they pay at the exit", function (this: Example) {
   this.fee = feeAtExit(this.stay);
 });

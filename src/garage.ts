@@ -1,9 +1,11 @@
 export type Visit = {
   minutes: number;
+  lostTicket?: boolean;
 };
 
 /** The garage's public boundary: what a driver owes, in dollars, when they leave. */
 export function feeAtExit(visit: Visit): number {
+  if (visit.lostTicket) return 20;
   if (visit.minutes <= 30) return 0;
 
   let total = 0;

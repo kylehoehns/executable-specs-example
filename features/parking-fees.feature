@@ -39,3 +39,17 @@ Feature: Parking garage fees
         | 24    | 0       | 20  |
         | 24    | 1       | 23  |
         | 48    | 0       | 40  |
+
+  Rule: A lost ticket costs a flat $20, however long the stay
+
+    Scenario Outline: <hours>h <minutes>m with a lost ticket costs $<fee>
+      Given a driver has parked for <hours> hours and <minutes> minutes
+      And they have lost their ticket
+      When they pay at the exit
+      Then the fee is $<fee>
+
+      Examples:
+        | hours | minutes | fee |
+        | 0     | 10      | 20  |
+        | 3     | 0       | 20  |
+        | 72    | 0       | 20  |

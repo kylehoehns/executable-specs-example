@@ -40,7 +40,8 @@ with the person.
 ## 4. Verify
 
 - `npm test` passes.
-- `npm run spec:changes` shows the approved examples and nothing else.
+- `npm run spec:changes` shows the approved examples, plus only the step code
+  they need.
 - Each new rule is really protected: break it in `src/`, see its example fail,
   and put it back.
 

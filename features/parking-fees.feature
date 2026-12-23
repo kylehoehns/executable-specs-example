@@ -43,6 +43,10 @@ Feature: Parking garage fees
 
   Rule: A lost ticket costs a flat $20, however long the stay
 
+    A long stay can cost less with a lost ticket than with one: three days is
+    $20 instead of $60. We accept that, because without a ticket we can't tell
+    how long the stay was.
+
     Scenario Outline: <hours>h <minutes>m with a lost ticket costs $<fee>
       Given a driver has parked for <hours> hours and <minutes> minutes
       And they have lost their ticket

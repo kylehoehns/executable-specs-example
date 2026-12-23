@@ -55,6 +55,7 @@ Undo both edits with `git restore src features`.
 | Where | What it says |
 | --- | --- |
 | `features/` | What the system does, in Gherkin, run by [Cucumber](https://cucumber.io/docs/) |
+| `GLOSSARY.md` | What the words mean |
 | `docs/adr/` | Why it is built this way |
 | `steps/` | Which code each sentence runs |
 | `src/` | The system itself |

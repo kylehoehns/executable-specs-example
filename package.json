@@ -2,6 +2,7 @@
   "name": "executable-specs-example",
   "private": true,
   "description": "A small example of agreeing on runnable, plain-language specs before building",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": "^22.18 || ^24 || >=26"

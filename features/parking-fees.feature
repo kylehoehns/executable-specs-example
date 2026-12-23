@@ -38,6 +38,7 @@ Feature: Parking garage fees
         | 6     | 1       | 20  |
         | 24    | 0       | 20  |
         | 24    | 1       | 23  |
+        | 32    | 0       | 40  |
         | 48    | 0       | 40  |
 
   Rule: A lost ticket costs a flat $20, however long the stay

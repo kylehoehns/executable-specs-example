@@ -1,0 +1,39 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+
+      # Changing the spec is allowed, so this never fails the build.
+      # It puts the changed lines where a reviewer will see them.
+      - name: Show spec changes
+        if: always() && github.event_name == 'pull_request'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          if git diff --quiet "$BASE...HEAD" -- features/; then
+            echo "The spec is unchanged." >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "## The spec changed. Did someone agree to this?"
+              echo '```diff'
+              git diff "$BASE...HEAD" -- features/
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

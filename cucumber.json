@@ -1,0 +1,6 @@
+{
+  "default": {
+    "import": ["steps/**/*.ts"],
+    "format": ["pretty"]
+  }
+}

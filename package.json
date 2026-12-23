@@ -1,0 +1,18 @@
+{
+  "name": "executable-specs-example",
+  "private": true,
+  "description": "Plain-language examples that people agree on, run as tests, and stay with the code",
+  "type": "module",
+  "engines": {
+    "node": "^22.18 || ^24 || >=26"
+  },
+  "scripts": {
+    "test": "tsc && cucumber-js",
+    "spec:changes": "git --no-pager diff main -- features/"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}

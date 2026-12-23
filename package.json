@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test": "tsc && cucumber-js",
-    "spec:changes": "git --no-pager diff main -- features/"
+    "spec:changes": "git --no-pager diff main -- features/ steps/"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",

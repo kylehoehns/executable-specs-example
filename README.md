@@ -48,6 +48,9 @@ run `npm test`. The 31-minute example fails: it expected $3 and got $0.
 does the `checks` summary on a pull request. Nothing is blocked, because specs are
 allowed to change. A person decides whether anyone agreed to it.
 
+Both also show changes to `steps/`. Editing the code behind a sentence can change
+what an example tests while the spec looks untouched.
+
 Undo both edits with `git restore src features`.
 
 ## What's here

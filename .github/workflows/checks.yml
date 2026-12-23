@@ -28,13 +28,13 @@ jobs:
         env:
           BASE: origin/${{ github.base_ref }}
         run: |
-          if git diff --quiet "$BASE...HEAD" -- features/; then
-            echo "The spec is unchanged." >> "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet "$BASE...HEAD" -- features/ steps/; then
+            echo "The spec and its steps are unchanged." >> "$GITHUB_STEP_SUMMARY"
           else
             {
-              echo "## The spec changed. Did someone agree to this?"
+              echo "## The spec or its steps changed. Did someone agree to this?"
               echo '```diff'
-              git diff "$BASE...HEAD" -- features/
+              git diff "$BASE...HEAD" -- features/ steps/
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi

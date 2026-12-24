@@ -64,6 +64,7 @@ Undo both edits with `git restore src features`.
 | `docs/adr/` | Why it is built this way |
 | `steps/` | Which code each sentence runs |
 | `src/` | The system itself |
+| `test/` | What the code does today where the spec is silent. Nobody has agreed to it |
 | `.agents/skills/` | The agent workflow, mostly [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 In a bigger system, split `features/` by business area: read the part you're

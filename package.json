@@ -8,7 +8,7 @@
     "node": "^22.18 || ^24 || >=26"
   },
   "scripts": {
-    "test": "tsc && cucumber-js",
+    "test": "tsc && cucumber-js && node --test \"test/**/*.test.ts\"",
     "spec:changes": "git --no-pager diff main -- features/ steps/"
   },
   "devDependencies": {

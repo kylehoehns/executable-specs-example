@@ -46,14 +46,21 @@ Once you've tried it yourself, compare yours with [a finished version](https://g
 run `npm test`. The 31-minute example fails: it expected $3 and got $0.
 
 **Now cheat.** In the spec, change the fee on the `0 | 31` row from `3` to `0`.
-`npm test` passes. But `npm run spec:changes` shows the row you changed, and so
+The examples pass, but `npm test` still fails: `test/` has a saved copy of the old
+fees. Save the new ones too:
+
+```bash
+node --test --test-update-snapshots "test/**/*.test.ts"
+```
+
+Now `npm test` passes. But `npm run spec:changes` shows the row you changed, and so
 does the `checks` summary on a pull request. Nothing is blocked, because specs are
 allowed to change. A person decides whether anyone agreed to it.
 
 Both also show changes to `steps/`. Editing the code behind a sentence can change
 what an example tests while the spec looks untouched.
 
-Undo both edits with `git restore src features`.
+Undo it all with `git restore src features test`.
 
 ## What's here
 
@@ -64,7 +71,7 @@ Undo both edits with `git restore src features`.
 | `docs/adr/` | Why it is built this way |
 | `steps/` | Which code each sentence runs |
 | `src/` | The system itself |
-| `test/` | What the code does today where the spec is silent. Nobody has agreed to it |
+| `test/` | A saved copy of the fees the code charges today. Nobody has agreed to them |
 | `.agents/skills/` | The agent workflow, mostly [Matt Pocock's skills](https://github.com/mattpocock/skills) |
 
 In a bigger system, split `features/` by business area: read the part you're

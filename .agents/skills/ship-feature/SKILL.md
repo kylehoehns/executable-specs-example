@@ -44,16 +44,22 @@ with the person.
   they need.
 - Each new rule is really protected: break it in `src/`, see its example fail,
   and put it back.
+- Existing behavior changed only where someone agreed. If you changed code that
+  was already there, compare old and new: a throwaway script, kept outside the
+  repo, calls the same public function from `main` and from your branch. Sweep
+  inputs `main` already accepts, in steps finer than the examples use and past
+  their largest values. Every difference traces to an approved example. Fix the
+  ones that don't, or take them back to step 2 if the new behavior might be right.
 
 Commit, then call the Skill tool with `code-review` against `main`, naming the
-changed files in `features/` as the spec. Fix what holds up, run `npm test`
-again, and commit.
+changed files in `features/` as the spec. Fix what holds up, run `npm test` and
+the comparison again, and commit.
 
 ## 5. Open the pull request
 
 Call the Skill tool with `pr` to write the body, and include the
-`npm run spec:changes` output. Push and open the pull request, closing the issue
-if there is one.
+`npm run spec:changes` output and what the comparison swept and found. Push and
+open the pull request, closing the issue if there is one.
 
 If you can't push to this repo, leave the branch as it is and give the person the
 body.
